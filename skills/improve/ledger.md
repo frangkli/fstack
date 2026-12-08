@@ -9,6 +9,7 @@ One folder per ticket, outside the worktree: the run's `state/<ticket>/` when an
 | `round-<n>/<lane>.json` | each lane, when it returns | `ledger.py candidates`; a resumed run reruns only lanes whose file is missing |
 | `round-<n>/deferred.json` | `ledger.py style`, as the final style pass's deferred or open findings to re-check, each marked `recheck` | `ledger.py candidates`, as one more lane file |
 | `round-<n>/raw/` | `ocr` and Codex, before their output is converted to a lane file | the agent converting it |
+| `codex-home/` | the Codex lane, as its scratch `CODEX_HOME` with a symlink to the login ([cross-model.md](../adversarial-review/cross-model.md)) | Codex |
 | `round-<n>/candidates.json`, and `candidates-<k>.json` per shard | `ledger.py candidates` | the verifiers |
 | `verified-<n>.json`, or `verified-<n>-<k>.json` per shard | the verifiers | `ledger.py apply`, the fixer |
 | `next.md` | the run, after each step | a resumed or replacement agent |
