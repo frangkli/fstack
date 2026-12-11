@@ -84,7 +84,7 @@ Tabs switch real scenarios or evidence, and the conclusion stays visible while t
 
 ## The kit
 
-Copy [assets/template.html](assets/template.html) to the target path, then replace all of its sample content. Point its `<link id="kit">` and `<script id="kit-js">` at [assets/kit.css](assets/kit.css) and [assets/kit.js](assets/kit.js) in this skill's folder, as absolute `file://` URLs (`file:///home/you/.agents/skills/visual-doc/assets/kit.css`). Lectern replaces both with its own kit. Put page-specific CSS in a second `<style>`, for layout only: colours come from the kit's classes and tokens (`var(--good)`, `var(--cat-2)`, `var(--neutral)`) and shapes from its radii, so every page's figures share one look. Set `<meta name="doc-kind">` to `plan`, `explainer`, `tradeoff`, `research` (audits too), `experiment` or `spec`. See [assets/components.html](assets/components.html) for every component; copy only what the content needs.
+Copy [assets/template.html](assets/template.html) to the target path, then replace all of its sample content. Point its `<link id="kit">` and `<script id="kit-js">` at [assets/kit.css](assets/kit.css) and [assets/kit.js](assets/kit.js) in this skill's folder, as absolute `file://` URLs (`file:///home/you/.agents/skills/visual-doc/assets/kit.css`). Lectern replaces both with its own kit. Put page-specific CSS in a second `<style>`, for layout only: colours come from the kit's classes and tokens (`var(--good)`, `var(--cat-2)`, `var(--neutral)`) and shapes from its radii, so every page's figures share one look. Set `<meta name="doc-kind">` to `plan`, `explainer`, `tradeoff`, `research` (audits too), `experiment` or `spec`. Add `<meta name="doc-audience" content="owner">` beside it only when the page is written for the owner to read: a plan, design or research report, or any document the owner asked for. Leave it off a handoff between agents, such as a subagent's report to its orchestrator, and off a report nobody asked for. Lectern reads only marked documents: an unmarked one never appears there, not even from a link. See [assets/components.html](assets/components.html) for every component; copy only what the content needs.
 
 Formatting serves clarity and consistency. Break a rule when the figure reads better without it:
 
@@ -101,7 +101,7 @@ Write HTML with this skill for every document the owner reads that has structure
 
 A Markdown document uses only what Lectern and GitHub both render:
 
-- Front matter declares its kind (`kind: experiment`).
+- Front matter declares its kind (`kind: experiment`), and `audience: owner` when it is written for the owner, by the same rule as an HTML page's `doc-audience`.
 - Alerts carry the callouts: `> [!TIP]` for the recommendation, `> [!WARNING]` for a risk that changes the decision, `> [!NOTE]` for a caveat or coverage gap.
 - The decisions are a `> [!IMPORTANT]` alert that holds only a numbered list, each item ending on its own `Default: …` line. Lectern draws it as the decisions list and collects it on its decisions page.
 - Code fences name their language. Add `title="path/to/file.ts"` to name the file, and `{2-4}` to highlight lines.
