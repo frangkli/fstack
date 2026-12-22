@@ -1,5 +1,0 @@
-interface:
-  display_name: "Retro"
-  short_description: "Measure a session or workflow and preserve a private retrospective"
-policy:
-  allow_implicit_invocation: false
